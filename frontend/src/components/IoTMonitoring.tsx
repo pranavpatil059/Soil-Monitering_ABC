@@ -1299,6 +1299,75 @@ const IoTMonitoring = () => {
           </CardContent>
         </Card>
 
+        {/* IoT Demo Video Section */}
+        <Card className="shadow-2xl border-0 bg-white/90 backdrop-blur-sm mb-8">
+          <CardHeader className="bg-gradient-to-r from-red-600 to-pink-600 text-white">
+            <CardTitle className="flex items-center">
+              <Activity className="mr-2 h-6 w-6" />
+              🎥 IoT System Demo Video
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-6">
+            <div className="text-center mb-4">
+              <h3 className="text-2xl font-bold text-gray-800 mb-2">
+                Watch Our Smart Agriculture IoT System in Action
+              </h3>
+              <p className="text-gray-600 mb-6">
+                See how our Raspberry Pi-based soil monitoring system works in real-time with live sensor data and crop recommendations.
+              </p>
+            </div>
+            
+            <div className="flex justify-center">
+              <div className="w-full max-w-md">
+                <div className="relative bg-black rounded-xl overflow-hidden shadow-2xl">
+                  <iframe
+                    src="https://www.youtube.com/embed/sGkovl13OOg"
+                    title="IoT Soil Monitoring System Demo"
+                    className="w-full h-96 rounded-xl"
+                    style={{ border: 'none' }}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen={true}
+                  />
+                </div>
+                
+                <div className="mt-4 p-4 bg-gradient-to-r from-red-50 to-pink-50 rounded-lg">
+                  <div className="flex items-center justify-center gap-2 mb-2">
+                    <span className="text-2xl">🎬</span>
+                    <h4 className="font-bold text-gray-800">Demo Features</h4>
+                  </div>
+                  <ul className="text-sm text-gray-700 space-y-1">
+                    <li>• Real-time soil moisture monitoring</li>
+                    <li>• Raspberry Pi sensor integration</li>
+                    <li>• AI-powered crop recommendations</li>
+                    <li>• Live data visualization</li>
+                    <li>• Smart irrigation alerts</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 bg-blue-50 rounded-lg text-center">
+                <div className="text-3xl mb-2">📡</div>
+                <h4 className="font-semibold text-gray-800 mb-1">IoT Sensors</h4>
+                <p className="text-xs text-gray-600">Raspberry Pi with moisture sensors</p>
+              </div>
+              
+              <div className="p-4 bg-green-50 rounded-lg text-center">
+                <div className="text-3xl mb-2">🤖</div>
+                <h4 className="font-semibold text-gray-800 mb-1">AI Analysis</h4>
+                <p className="text-xs text-gray-600">Smart crop pattern matching</p>
+              </div>
+              
+              <div className="p-4 bg-purple-50 rounded-lg text-center">
+                <div className="text-3xl mb-2">📊</div>
+                <h4 className="font-semibold text-gray-800 mb-1">Real-time Data</h4>
+                <p className="text-xs text-gray-600">Live monitoring dashboard</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Performance Metrics */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           <Card className="shadow-lg border-0 bg-gradient-to-br from-blue-500 to-blue-600 text-white">
