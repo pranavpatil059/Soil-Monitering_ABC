@@ -34,6 +34,8 @@ const AWS_SECRET_KEY = process.env.AWS_SECRET_ACCESS_KEY;
 // Middleware
 app.use(cors({
   origin: [
+    'https://main.d2zjwz6objzbk4.amplifyapp.com',
+    'https://iit-bombay-agriculture-frontend-3znsyk96o.vercel.app',
     'https://iit-bombay-agriculture-frontend-rch364xjw.vercel.app',
     'https://iit-bombay-agriculture-frontend-pceytp5tf.vercel.app',
     'https://iit-bombay-agriculture-frontend-ek4c748nn.vercel.app',
