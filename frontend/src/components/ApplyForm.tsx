@@ -27,7 +27,7 @@ export default function ApplyForm() {
     try {
       console.log(formData)
       const response = await fetch(
-        "https://iiit-naya-raipur-hakathon.vercel.app/api/work/",
+        "https://project-kisan-api.vercel.app/api/work/",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

@@ -17,7 +17,7 @@ const Index = () => {
 
   useEffect(() => {
     toast({
-      title: `🌾 ${t('common.welcome')} Smart Agriculture Hub`,
+      title: `🌾 ${t('common.welcome')} Project Kisan`,
       description: t('messages.welcomeMessage'),
       duration: 5000,
     });
@@ -64,8 +64,8 @@ const Index = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className={`${isBasicPhone ? 'py-12' : 'py-24'} px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-green-50 to-blue-50`}>
-        <div className="container mx-auto text-center">
+      <section className={`w-full ${isBasicPhone ? 'py-12' : 'py-24'} px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-green-50 to-blue-50`}>
+        <div className="w-full max-w-7xl mx-auto text-center">
           <Badge className={`mb-6 bg-green-600 text-white px-4 py-2 ${isBasicPhone ? 'text-base' : 'text-lg'}`}>
             🏆 {t('homepage.hackathonBadge')}
           </Badge>
@@ -88,21 +88,21 @@ const Index = () => {
               <p className={`text-gray-600 ${isBasicPhone ? 'text-sm' : 'text-base'}`}>{t('homepage.weatherDescription')}</p>
             </div>
             <div className={`p-6 bg-white rounded-lg shadow-lg ${isBasicPhone ? 'p-4' : 'p-6'}`}>
-              <div className={`mb-4 ${isBasicPhone ? 'text-3xl' : 'text-4xl'}`}>🐆</div>
-              <h3 className={`font-bold mb-2 ${isBasicPhone ? 'text-lg' : 'text-xl'}`}>{t('homepage.wildlifeProtection')}</h3>
-              <p className={`text-gray-600 ${isBasicPhone ? 'text-sm' : 'text-base'}`}>{t('homepage.wildlifeDescription')}</p>
+              <div className={`mb-4 ${isBasicPhone ? 'text-3xl' : 'text-4xl'}`}>📊</div>
+              <h3 className={`font-bold mb-2 ${isBasicPhone ? 'text-lg' : 'text-xl'}`}>Smart Analytics</h3>
+              <p className={`text-gray-600 ${isBasicPhone ? 'text-sm' : 'text-base'}`}>Advanced data insights for better farming decisions</p>
             </div>
           </ResponsiveGrid>
 
           <div className={`flex gap-4 justify-center ${isBasicPhone ? 'flex-col' : 'flex-col sm:flex-row'}`}>
-            <FarmerButton size="large" variant="primary">
-              <Link to="/farmshield" className="flex items-center gap-2">🐆 {t('homepage.farmShieldPro')}</Link>
-            </FarmerButton>
             <FarmerButton size="large" variant="secondary">
               <Link to="/wether" className="flex items-center gap-2">🌤️ {t('homepage.liveWeatherBtn')}</Link>
             </FarmerButton>
             <FarmerButton size="large" variant="success">
               <Link to="/crop-health" className="flex items-center gap-2">🔬 {t('homepage.cropAnalysis')}</Link>
+            </FarmerButton>
+            <FarmerButton size="large" variant="primary">
+              <Link to="/iot-monitoring" className="flex items-center gap-2">📡 IoT Monitoring</Link>
             </FarmerButton>
           </div>
         </div>
@@ -129,44 +129,6 @@ const Index = () => {
               />
             ))}
           </ResponsiveGrid>
-        </div>
-      </section>
-
-      {/* FarmShield Pro Section */}
-      <section className={`${isBasicPhone ? 'py-8' : 'py-16'} bg-gradient-to-br from-orange-50 to-red-50`}>
-        <div className="container mx-auto px-4 text-center">
-          <Badge className={`mb-4 bg-gradient-to-r from-orange-600 to-red-600 text-white px-4 py-2 ${isBasicPhone ? 'text-base' : 'text-lg'}`}>
-            🐆 {t('homepage.newWildlifeAI')}
-          </Badge>
-          <h2 className={`font-bold text-gray-800 mb-6 ${isBasicPhone ? 'text-2xl' : 'text-4xl'}`}>
-            {t('homepage.farmShieldTitle')}
-          </h2>
-          <p className={`text-gray-600 max-w-3xl mx-auto mb-8 ${isBasicPhone ? 'text-base' : 'text-xl'}`}>
-            {t('homepage.farmShieldDescription')}
-          </p>
-          <ResponsiveGrid className="mb-8">
-            <div className={`p-6 bg-white rounded-lg border-2 border-orange-200 ${isBasicPhone ? 'p-4' : 'p-6'}`}>
-              <div className={`mb-3 ${isBasicPhone ? 'text-2xl' : 'text-3xl'}`}>🚨</div>
-              <h3 className={`font-bold mb-2 ${isBasicPhone ? 'text-base' : 'text-lg'}`}>{t('homepage.realTimeAlerts')}</h3>
-              <p className={`text-gray-600 ${isBasicPhone ? 'text-xs' : 'text-sm'}`}>{t('homepage.alertsDescription')}</p>
-            </div>
-            <div className={`p-6 bg-white rounded-lg border-2 border-red-200 ${isBasicPhone ? 'p-4' : 'p-6'}`}>
-              <div className={`mb-3 ${isBasicPhone ? 'text-2xl' : 'text-3xl'}`}>🎯</div>
-              <h3 className={`font-bold mb-2 ${isBasicPhone ? 'text-base' : 'text-lg'}`}>{t('homepage.aiAccuracy')}</h3>
-              <p className={`text-gray-600 ${isBasicPhone ? 'text-xs' : 'text-sm'}`}>{t('homepage.accuracyDescription')}</p>
-            </div>
-            <div className={`p-6 bg-white rounded-lg border-2 border-yellow-200 ${isBasicPhone ? 'p-4' : 'p-6'}`}>
-              <div className={`mb-3 ${isBasicPhone ? 'text-2xl' : 'text-3xl'}`}>📍</div>
-              <h3 className={`font-bold mb-2 ${isBasicPhone ? 'text-base' : 'text-lg'}`}>{t('homepage.districtsCoverage')}</h3>
-              <p className={`text-gray-600 ${isBasicPhone ? 'text-xs' : 'text-sm'}`}>{t('homepage.coverageDescription')}</p>
-            </div>
-          </ResponsiveGrid>
-          <FarmerButton 
-            size="large" 
-            variant="warning"
-          >
-            <Link to="/farmshield" className="flex items-center gap-2">🐆 {t('homepage.launchFarmShield')}</Link>
-          </FarmerButton>
         </div>
       </section>
 

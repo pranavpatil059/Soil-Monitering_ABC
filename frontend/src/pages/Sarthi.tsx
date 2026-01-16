@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Send, X, Mic, Globe } from "lucide-react";
+import { Send, X } from "lucide-react";
 
 const FloatingChatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -57,39 +57,96 @@ const FloatingChatbot = () => {
     const getSmartResponse = (question) => {
       const q = question.toLowerCase();
       
-      if (q.includes('crop') || q.includes('fasal')) {
-        return `🌾 ${input} के लिए सुझाव: रबी सीजन में गेहूं, चना, मटर अच्छी फसलें हैं। खरीफ में धान, मक्का, कपास उगाएं। मिट्टी की जांच कराकर उर्वरक का उपयोग करें।`;
+      // Specific crop responses (check these first before generic crop)
+      if (q.includes('cotton') || q.includes('कपास')) {
+        return `🌾 कपास की खेती: कपास खरीफ सीजन की मुख्य फसल है। बुआई जून-जुलाई में करें। 90-120 दिन में तैयार होती है। BT कपास बेहतर किस्म है। पानी की जरूरत ज्यादा होती है। कीट नियंत्रण जरूरी है।`;
       }
       
-      if (q.includes('water') || q.includes('pani')) {
-        return `💧 पानी प्रबंधन: ड्रिप इरिगेशन से 40% पानी बचाएं। सुबह-शाम पानी दें। बारिश का पानी इकट्ठा करें। मल्चिंग से नमी बनाए रखें।`;
+      if (q.includes('wheat') || q.includes('गेहूं')) {
+        return `🌾 गेहूं की खेती: रबी सीजन की मुख्य फसल। नवंबर-दिसंबर में बुआई। 120-150 दिन में तैयार। HD-2967, PBW-343 अच्छी किस्में। 4-6 सिंचाई चाहिए। यूरिया और DAP का उपयोग करें।`;
       }
       
-      if (q.includes('disease') || q.includes('bimari')) {
-        return `🦠 रोग नियंत्रण: नीम का तेल प्राकृतिक कीटनाशक है। फसल चक्र अपनाएं। बीज उपचार जरूरी है। जैविक खाद का उपयोग करें।`;
+      if (q.includes('rice') || q.includes('धान') || q.includes('चावल')) {
+        return `🌾 धान की खेती: खरीफ सीजन की मुख्य फसल। जून-जुलाई में रोपाई। 120-140 दिन में तैयार। पानी भरकर रखना जरूरी। बासमती, IR-64 अच्छी किस्में। नाइट्रोजन की ज्यादा जरूरत।`;
       }
       
-      if (q.includes('fertilizer') || q.includes('khad')) {
-        return `🌱 उर्वरक सुझाव: NPK 19:19:19 सामान्य उपयोग के लिए। जैविक खाद मिट्टी की सेहत बढ़ाती है। यूरिया कम मात्रा में दें। कंपोस्ट खाद सबसे अच्छी।`;
+      if (q.includes('tomato') || q.includes('टमाटर')) {
+        return `🍅 टमाटर की खेती: साल भर उगा सकते हैं। नर्सरी में पहले पौधे तैयार करें। 60-70 दिन में फल आना शुरू। ड्रिप इरिगेशन बेहतर। अर्का विकास, पूसा रूबी अच्छी किस्में।`;
       }
       
-      if (q.includes('price') || q.includes('market')) {
-        return `💰 बाजार भाव: eNAM पोर्टल पर दैनिक भाव देखें। मंडी जाने से पहले रेट चेक करें। FPO से जुड़कर बेहतर दाम पाएं। सीधी बिक्री करें।`;
+      if (q.includes('onion') || q.includes('प्याज')) {
+        return `🧅 प्याज की खेती: रबी और खरीफ दोनों में उगा सकते हैं। बीज से या कंद से लगाएं। 120-150 दिन में तैयार। अच्छी जल निकासी चाहिए। N-53-14, अर्का निकेतन अच्छी किस्में।`;
       }
       
-      if (q.includes('weather') || q.includes('mausam')) {
-        return `🌤️ मौसम सलाह: IMD weather app का उपयोग करें। बारिश से पहले फसल ढकें। तेज धूप में छायादार जाल लगाएं। ओलावृष्टि से बचाव करें।`;
+      if (q.includes('potato') || q.includes('आलू')) {
+        return `🥔 आलू की खेती: रबी सीजन में उगाएं। अक्टूबर-नवंबर में बुआई। 90-120 दिन में तैयार। कुफरी ज्योति, चिप्सोना अच्छी किस्में। मिट्टी चढ़ाना जरूरी।`;
       }
       
-      return `🚜 स्मार्ट कृषि सहायक: "${input}" के बारे में आपका सवाल महत्वपूर्ण है। भारतीय कृषि में तकनीक का उपयोग करके बेहतर उत्पादन पा सकते हैं। IoT सेंसर, ड्रोन, और AI की मदद से खेती को आसान बनाएं।`;
+      // Growing/cultivation specific questions
+      if (q.includes('grown') || q.includes('grow') || q.includes('cultivation') || q.includes('उगाना') || q.includes('खेती')) {
+        if (q.includes('cotton')) {
+          return `🌱 कपास कैसे उगाएं: 1) मई-जून में खेत तैयार करें 2) जून-जुलाई में बुआई 3) 45×15 सेमी दूरी रखें 4) नियमित सिंचाई करें 5) कीट नियंत्रण जरूरी 6) 150-180 दिन में तुड़ाई`;
+        }
+        return `🌱 फसल उगाने की सामान्य विधि: 1) मिट्टी तैयार करें 2) अच्छे बीज चुनें 3) सही समय पर बुआई 4) उचित दूरी रखें 5) नियमित सिंचाई 6) खाद-उर्वरक दें 7) कीट नियंत्रण करें`;
+      }
+      
+      // Generic crop advice (after specific crops)
+      if (q.includes('crop') || q.includes('fasal') || q.includes('फसल')) {
+        return `🌾 फसल सुझाव: रबी सीजन में गेहूं, चना, मटर अच्छी फसलें हैं। खरीफ में धान, मक्का, कपास उगाएं। मिट्टी की जांच कराकर उर्वरक का उपयोग करें। कौन सी फसल के बारे में जानना चाहते हैं?`;
+      }
+      
+      if (q.includes('water') || q.includes('pani') || q.includes('पानी') || q.includes('irrigation')) {
+        return `💧 पानी प्रबंधन: ड्रिप इरिगेशन से 40% पानी बचाएं। सुबह-शाम पानी दें। बारिश का पानी इकट्ठा करें। मल्चिंग से नमी बनाए रखें। स्प्रिंकलर सिस्टम भी अच्छा विकल्प है।`;
+      }
+      
+      if (q.includes('disease') || q.includes('bimari') || q.includes('बीमारी') || q.includes('pest')) {
+        return `🦠 रोग नियंत्रण: नीम का तेल प्राकृतिक कीटनाशक है। फसल चक्र अपनाएं। बीज उपचार जरूरी है। जैविक खाद का उपयोग करें। कौन सा रोग दिख रहा है?`;
+      }
+      
+      if (q.includes('fertilizer') || q.includes('khad') || q.includes('खाद') || q.includes('manure')) {
+        return `🌱 उर्वरक सुझाव: NPK 19:19:19 सामान्य उपयोग के लिए। जैविक खाद मिट्टी की सेहत बढ़ाती है। यूरिया कम मात्रा में दें। कंपोस्ट खाद सबसे अच्छी। मिट्टी टेस्ट कराना जरूरी है।`;
+      }
+      
+      if (q.includes('price') || q.includes('market') || q.includes('भाव') || q.includes('मंडी')) {
+        return `💰 बाजार भाव: eNAM पोर्टल पर दैनिक भाव देखें। मंडी जाने से पहले रेट चेक करें। FPO से जुड़कर बेहतर दाम पाएं। सीधी बिक्री करें। आज का भाव जानना चाहते हैं?`;
+      }
+      
+      if (q.includes('weather') || q.includes('mausam') || q.includes('मौसम') || q.includes('rain')) {
+        return `🌤️ मौसम सलाह: IMD weather app का उपयोग करें। बारिश से पहले फसल ढकें। तेज धूप में छायादार जाल लगाएं। ओलावृष्टि से बचाव करें। आज का मौसम अच्छा है खेती के लिए।`;
+      }
+      
+      if (q.includes('loan') || q.includes('ऋण') || q.includes('credit') || q.includes('kisan')) {
+        return `🏦 किसान ऋण: PM-KISAN योजना के लिए आवेदन करें। KCC (किसान क्रेडिट कार्ड) बनवाएं। 4% ब्याज दर पर लोन मिलता है। नजदीकी बैंक से संपर्क करें।`;
+      }
+      
+      if (q.includes('technology') || q.includes('iot') || q.includes('drone') || q.includes('तकनीक')) {
+        return `🚁 कृषि तकनीक: ड्रोन से फसल की निगरानी करें। IoT सेंसर से मिट्टी की नमी चेक करें। GPS ट्रैक्टर से सटीक खेती करें। मोबाइल ऐप से मार्केट रेट देखें।`;
+      }
+      
+      if (q.includes('hello') || q.includes('hi') || q.includes('नमस्ते') || q.includes('help')) {
+        return `🙏 नमस्ते! मैं सार्थी हूं, आपका कृषि सहायक। मैं फसल, पानी, खाद, बीमारी, मौसम, बाजार भाव के बारे में जानकारी दे सकता हूं। क्या मदद चाहिए?`;
+      }
+      
+      // Default response for unrecognized queries
+      return `🚜 धन्यवाद आपके सवाल के लिए! मैं निम्न विषयों में मदद कर सकता हूं:
+      
+🌾 फसल सुझाव (गेहूं, धान, कपास, टमाटर, प्याज, आलू)
+💧 पानी प्रबंधन  
+🌱 उर्वरक सलाह
+🦠 रोग नियंत्रण
+💰 बाजार भाव
+🌤️ मौसम जानकारी
+🏦 किसान ऋण
+🚁 कृषि तकनीक
+
+कृपया अपना सवाल फिर से पूछें!`;
     };
 
     // Simulate AI thinking time
     setTimeout(() => {
-      const response = getSmartResponse(input);
+      const response = getSmartResponse(newMessage.text);
       setMessages((prev) => [
         ...prev,
-        newMessage,
         { sender: "bot", text: response },
       ]);
       setLoading(false);
@@ -175,22 +232,6 @@ const FloatingChatbot = () => {
             <span className="text-white font-bold">AI</span>
           </div>
         )}
-      </button>
-
-      {/* Voice Button */}
-      <button
-        className="fixed bottom-6 right-24 bg-green-600 text-white rounded-full shadow-lg p-3 z-50 hover:bg-green-700"
-        onClick={toggleVoicePopup}
-      >
-        <Mic size={20} />
-      </button>
-
-      {/* Language Button */}
-      <button
-        className="fixed bottom-6 right-40 bg-green-600 text-white rounded-full shadow-lg p-3 z-50 hover:bg-green-700"
-        onClick={toggleLanguagePopup}
-      >
-        <Globe size={20} />
       </button>
 
       {/* Chat Window */}

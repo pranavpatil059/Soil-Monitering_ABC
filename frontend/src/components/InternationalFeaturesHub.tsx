@@ -155,7 +155,7 @@ const InternationalFeaturesHub = () => {
           </h1>
           
           <p className="text-2xl text-gray-600 max-w-5xl mx-auto mb-8">
-            Cutting-edge international-level features designed to win the <strong>IIT Bombay AWS X Impact Hackathon</strong>
+            Cutting-edge international-level features designed to win the <strong>Smart Agriculture Hackathon</strong>
           </p>
           
           <div className="flex justify-center items-center space-x-6 text-lg">
@@ -272,7 +272,7 @@ const InternationalFeaturesHub = () => {
           <CardHeader>
             <CardTitle className="flex items-center text-3xl text-center justify-center">
               <Award className="h-10 w-10 mr-4 text-yellow-600" />
-              🥇 Why This Wins IIT Bombay Hackathon
+              🥇 Why This Wins Smart Agriculture Hackathon
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -316,7 +316,7 @@ const InternationalFeaturesHub = () => {
                   </div>
                   <div className="flex items-center space-x-3">
                     <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                    <span>Scalable AWS cloud architecture</span>
+                    <span>Scalable cloud architecture</span>
                   </div>
                 </div>
               </div>

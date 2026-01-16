@@ -447,7 +447,7 @@ const IoTIntegration = () => {
               <div className="p-4 bg-white/10 rounded-lg">
                 <Radio className="h-12 w-12 mx-auto mb-3 text-green-300" />
                 <h4 className="font-bold mb-2">Cloud Integration</h4>
-                <p className="text-sm text-green-200">AWS IoT Core for data aggregation</p>
+                <p className="text-sm text-green-200">Cloud IoT for data aggregation</p>
               </div>
             </div>
           </CardContent>

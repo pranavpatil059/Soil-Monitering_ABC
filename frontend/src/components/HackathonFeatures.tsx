@@ -64,7 +64,7 @@ const HackathonFeatures = () => {
     <div className="py-16 bg-gradient-to-br from-green-50 to-blue-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <Badge className="mb-4 bg-green-600 text-white">IIT Bombay Hackathon 2025</Badge>
+          <Badge className="mb-4 bg-green-600 text-white">Smart Agriculture Challenge 2025</Badge>
           <h2 className="text-4xl font-bold text-gray-800 mb-4">
             🏆 Award-Winning Smart Agriculture Platform
           </h2>

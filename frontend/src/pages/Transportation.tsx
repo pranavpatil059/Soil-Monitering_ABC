@@ -21,7 +21,6 @@ import {
 } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { useToast } from "@/hooks/use-toast";
-import LiveTransportTracking from '@/components/LiveTransportTracking';
 
 interface Transporter {
   id: string;
@@ -181,7 +180,7 @@ const Transportation = () => {
           </div>
 
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-4 mb-8">
+            <TabsList className="grid w-full grid-cols-3 mb-8">
               <TabsTrigger value="find-transport" className="flex items-center space-x-2">
                 <Truck className="h-4 w-4" />
                 <span>Find Transport</span>
@@ -189,10 +188,6 @@ const Transportation = () => {
               <TabsTrigger value="my-requests" className="flex items-center space-x-2">
                 <Package className="h-4 w-4" />
                 <span>My Requests</span>
-              </TabsTrigger>
-              <TabsTrigger value="live-tracking" className="flex items-center space-x-2">
-                <Navigation className="h-4 w-4" />
-                <span>Live Tracking</span>
               </TabsTrigger>
               <TabsTrigger value="create-request" className="flex items-center space-x-2">
                 <Route className="h-4 w-4" />
@@ -349,10 +344,10 @@ const Transportation = () => {
                         <Button 
                           size="sm" 
                           variant="outline"
-                          onClick={() => setActiveTab('live-tracking')}
+                          onClick={() => window.open(`tel:${transporter.phone}`)}
                         >
-                          <Navigation className="h-4 w-4 mr-1" />
-                          Live Track
+                          <Phone className="h-4 w-4 mr-1" />
+                          Contact
                         </Button>
                         <Button size="sm" variant="outline">
                           <Phone className="h-4 w-4 mr-1" />
@@ -365,12 +360,7 @@ const Transportation = () => {
               </div>
             </TabsContent>
 
-            {/* Live Tracking Tab */}
-            <TabsContent value="live-tracking">
-              <LiveTransportTracking />
-            </TabsContent>
 
-            {/* Create Request Tab */}
             <TabsContent value="create-request">
               <Card className="max-w-2xl mx-auto">
                 <CardHeader>
@@ -429,20 +419,12 @@ const Transportation = () => {
           </Tabs>
 
           {/* Features Section */}
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
             <Card className="text-center bg-gradient-to-br from-green-500 to-emerald-600 text-white">
               <CardContent className="p-6">
                 <Shield className="h-12 w-12 mx-auto mb-3" />
                 <h3 className="font-bold mb-2">Verified Drivers</h3>
                 <p className="text-sm text-green-100">All transporters are background verified</p>
-              </CardContent>
-            </Card>
-            
-            <Card className="text-center bg-gradient-to-br from-blue-500 to-cyan-600 text-white">
-              <CardContent className="p-6">
-                <Navigation className="h-12 w-12 mx-auto mb-3" />
-                <h3 className="font-bold mb-2">Live Tracking</h3>
-                <p className="text-sm text-blue-100">Track your crop in real-time</p>
               </CardContent>
             </Card>
             

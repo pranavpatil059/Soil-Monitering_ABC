@@ -56,7 +56,7 @@ const EnhancedHeroSection = () => {
         <div className={`transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
           <Badge className="mb-6 px-6 py-2 text-sm font-medium bg-gradient-to-r from-green-600 to-blue-600 text-white border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
             <Sparkles className="mr-2 h-4 w-4" />
-            IIT Bombay AWS X Impact Challenge 2025 Winner
+            Smart Agriculture Challenge 2025 Winner
           </Badge>
         </div>
 

@@ -40,7 +40,7 @@ const ImpactMetrics = () => {
             🌍 Transforming Agriculture at Scale
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Built in 12 hours for IIT Bombay AWS X Impact Challenge - Ready to impact millions
+            Built in 12 hours for Smart Agriculture Challenge - Ready to impact millions
           </p>
         </div>
 
@@ -62,7 +62,7 @@ const ImpactMetrics = () => {
         <div className="mt-12 text-center">
           <Card className="max-w-4xl mx-auto bg-gradient-to-r from-green-600 to-blue-600 text-white">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-4">🏆 AWS X Impact Challenge Ready</h3>
+              <h3 className="text-2xl font-bold mb-4">🏆 Smart Agriculture Challenge Ready</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
                   <div className="text-2xl font-bold">12 Hours</div>

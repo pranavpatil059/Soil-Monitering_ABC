@@ -10,7 +10,7 @@ const PriceEstimation = () => {
   
   return (
     <Layout>
-      <div className="pt-28 pb-16 px-4 sm:px-6 lg:px-8 relative">
+      <div className="min-h-screen w-full pt-20 pb-16 px-4 sm:px-6 lg:px-8 relative">
         <div className="absolute inset-0 z-0 opacity-5">
           <img 
             src="https://images.unsplash.com/photo-1503139739043-2a47d2f1fea1?w=1920&auto=format&fit=crop&q=20" 
@@ -19,82 +19,86 @@ const PriceEstimation = () => {
           />
         </div>
         
-        <div className="container mx-auto relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-16 animate-fade-in-down">
-            <h1 className="text-4xl font-semibold mb-4">{t('priceEstimation.title')}</h1>
-            <p className="text-lg text-muted-foreground">
+        <div className="w-full max-w-7xl mx-auto relative z-10 h-full">
+          <div className="text-center max-w-4xl mx-auto mb-12 animate-fade-in-down">
+            <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
+              {t('priceEstimation.title')}
+            </h1>
+            <p className="text-xl md:text-2xl text-muted-foreground">
               {t('priceEstimation.subtitle')}
             </p>
           </div>
           
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="w-full space-y-8">
             <div className="animate-fade-in-left">
-              <h2 className="text-2xl font-medium mb-6">{t('priceEstimation.howItWorks')}</h2>
+              <h2 className="text-3xl font-semibold mb-8 text-center">{t('priceEstimation.howItWorks')}</h2>
               
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                    <TrendingUp className="h-5 w-5" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div className="flex gap-6 p-6 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+                  <div className="flex-shrink-0 w-14 h-14 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center text-white shadow-lg">
+                    <TrendingUp className="h-7 w-7" />
                   </div>
                   <div>
-                    <h3 className="font-medium mb-1">{t('priceEstimation.marketAnalysis')}</h3>
-                    <p className="text-muted-foreground">
+                    <h3 className="text-xl font-semibold mb-2">{t('priceEstimation.marketAnalysis')}</h3>
+                    <p className="text-muted-foreground text-lg">
                       {t('priceEstimation.marketAnalysisDesc')}
                     </p>
                   </div>
                 </div>
                 
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                    <BarChart className="h-5 w-5" />
+                <div className="flex gap-6 p-6 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+                  <div className="flex-shrink-0 w-14 h-14 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center text-white shadow-lg">
+                    <BarChart className="h-7 w-7" />
                   </div>
                   <div>
-                    <h3 className="font-medium mb-1">{t('priceEstimation.resourceEvaluation')}</h3>
-                    <p className="text-muted-foreground">
+                    <h3 className="text-xl font-semibold mb-2">{t('priceEstimation.resourceEvaluation')}</h3>
+                    <p className="text-muted-foreground text-lg">
                       {t('priceEstimation.resourceEvaluationDesc')}
                     </p>
                   </div>
                 </div>
                 
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                    <LineChart className="h-5 w-5" />
+                <div className="flex gap-6 p-6 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+                  <div className="flex-shrink-0 w-14 h-14 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-white shadow-lg">
+                    <LineChart className="h-7 w-7" />
                   </div>
                   <div>
-                    <h3 className="font-medium mb-1">{t('priceEstimation.yieldPrediction')}</h3>
-                    <p className="text-muted-foreground">
+                    <h3 className="text-xl font-semibold mb-2">{t('priceEstimation.yieldPrediction')}</h3>
+                    <p className="text-muted-foreground text-lg">
                       {t('priceEstimation.yieldPredictionDesc')}
                     </p>
                   </div>
                 </div>
                 
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                    <DollarSign className="h-5 w-5" />
+                <div className="flex gap-6 p-6 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+                  <div className="flex-shrink-0 w-14 h-14 rounded-full bg-gradient-to-r from-orange-500 to-red-500 flex items-center justify-center text-white shadow-lg">
+                    <DollarSign className="h-7 w-7" />
                   </div>
                   <div>
-                    <h3 className="font-medium mb-1">{t('priceEstimation.priceRangeGeneration')}</h3>
-                    <p className="text-muted-foreground">
+                    <h3 className="text-xl font-semibold mb-2">{t('priceEstimation.priceRangeGeneration')}</h3>
+                    <p className="text-muted-foreground text-lg">
                       {t('priceEstimation.priceRangeGenerationDesc')}
                     </p>
                   </div>
                 </div>
               </div>
               
-              <div className="mt-8 p-5 rounded-xl bg-muted/50 border border-border/50 relative overflow-hidden">
+              <div className="mt-8 p-6 rounded-2xl bg-gradient-to-r from-green-100 to-blue-100 border border-green-200 relative overflow-hidden shadow-lg">
                 <div className="absolute right-0 top-0 w-24 h-24 opacity-50">
                   <RotatingCube />
                 </div>
-                <h3 className="font-medium mb-3">{t('priceEstimation.didYouKnow')}</h3>
-                <p className="text-sm text-muted-foreground">
+                <h3 className="text-xl font-semibold mb-3 text-green-800">{t('priceEstimation.didYouKnow')}</h3>
+                <p className="text-green-700 text-lg">
                   {t('priceEstimation.profitTip')}
                 </p>
               </div>
             </div>
             
-            <div className="flex justify-center animate-fade-in">
+          <div className="w-full min-h-[calc(100vh-200px)]">
+            <div className="w-full max-w-none">
               <PriceCalculator />
             </div>
+          </div>
           </div>
         </div>
       </div>

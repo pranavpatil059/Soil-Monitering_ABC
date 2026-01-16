@@ -2,9 +2,8 @@
 import { ReactNode } from 'react';
 import Navbar from './Navbar';
 import { Toaster } from "@/components/ui/toaster";
-import LanguageSelector from './LanguageSelector';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { BottomTabBar, NetworkStatus, VoiceNavigation, useDeviceInfo } from './FarmerResponsive';
+import { BottomTabBar, NetworkStatus, useDeviceInfo } from './FarmerResponsive';
 import FeedbackSystem from './FeedbackSystem';
 
 interface LayoutProps {
@@ -16,7 +15,7 @@ const Layout = ({ children }: LayoutProps) => {
   const { isBasicPhone, isMidRange } = useDeviceInfo();
   
   return (
-    <div className={`min-h-screen flex flex-col bg-gradient-to-br from-gray-50 to-white relative overflow-x-hidden ${(isBasicPhone || isMidRange) ? 'pb-16' : ''}`}>
+    <div className={`min-h-screen w-full flex flex-col bg-gradient-to-br from-gray-50 to-white relative overflow-x-hidden ${(isBasicPhone || isMidRange) ? 'pb-16' : ''}`}>
       {/* Network Status Indicator */}
       <NetworkStatus />
       
@@ -39,15 +38,12 @@ const Layout = ({ children }: LayoutProps) => {
       
 
       
-      <main className="flex-1 page-transition relative z-10">
+      <main className="flex-1 w-full page-transition relative z-10">
         {children}
       </main>
       
       {/* Bottom Tab Bar for Mobile Navigation */}
       <BottomTabBar />
-      
-      {/* Voice Navigation for Farmers */}
-      <VoiceNavigation />
       
       {/* Enhanced Footer */}
       <footer className="relative z-10 bg-gradient-to-r from-gray-900 via-blue-900 to-purple-900 text-white">
@@ -63,7 +59,7 @@ const Layout = ({ children }: LayoutProps) => {
               </p>
               <div className="flex space-x-4">
                 <div className="bg-white/10 backdrop-blur-sm rounded-lg p-3">
-                  <span className="text-sm font-semibold">🏆 {t('footer.iitBombayWinner')}</span>
+                  <span className="text-sm font-semibold">🏆 {t('footer.hackathonWinner')}</span>
                 </div>
                 <div className="bg-white/10 backdrop-blur-sm rounded-lg p-3">
                   <span className="text-sm font-semibold">⚡ {t('footer.aiAccuracy')}</span>
@@ -103,7 +99,7 @@ const Layout = ({ children }: LayoutProps) => {
               <div className="flex items-center space-x-6 mt-4 md:mt-0">
                 <a href="#" className="text-gray-400 hover:text-green-400 transition-colors text-sm">{t('footer.privacyPolicy')}</a>
                 <a href="#" className="text-gray-400 hover:text-green-400 transition-colors text-sm">{t('footer.termsOfService')}</a>
-                <a href="https://github.com/pranavpatil059/iit-bombay-smart-agriculture" className="text-gray-400 hover:text-green-400 transition-colors text-sm">GitHub</a>
+                <a href="https://github.com/project-kisan/smart-agriculture" className="text-gray-400 hover:text-green-400 transition-colors text-sm">GitHub</a>
               </div>
             </div>
           </div>

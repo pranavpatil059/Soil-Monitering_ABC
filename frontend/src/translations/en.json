@@ -37,7 +37,7 @@
     "profile": "Profile",
     "settings": "Settings",
     "logout": "Logout",
-    "projectKisan": "Project Kisan"
+    "projectKisan": "KrishiHub20"
   },
   "farmLoans": {
     "title": "Farm Loan Hub",
@@ -181,7 +181,7 @@
     "contactingSellerFor": "Contacting seller for {title}"
   },
   "messages": {
-    "welcomeMessage": "Welcome to Smart Agriculture Hub - AI-powered farming solutions for 600M+ Indian farmers",
+    "welcomeMessage": "Welcome to KrishiHub20 - AI-powered farming solutions for 600M+ Indian farmers",
     "banksLoaded": "Banks Loaded - Latest loan information fetched successfully",
     "emiCalculated": "EMI Calculated",
     "redirectingToBank": "Redirecting to Bank",
@@ -200,9 +200,9 @@
     "comprehensiveSolutions": "Comprehensive solutions designed to revolutionize farming operations and increase profitability"
   },
   "homepage": {
-    "hackathonBadge": "IIT Bombay AWS X Impact Hackathon 2025",
-    "mainTitle": "Smart Agriculture Hub",
-    "mainSubtitle": "AI-powered farming solutions empowering 600M+ Indian farmers with real-time insights, weather intelligence, and wildlife protection",
+    "hackathonBadge": "Smart Agriculture Hackathon 2025",
+    "mainTitle": "KrishiHub20",
+    "mainSubtitle": "AI-powered farming solutions empowering 600M+ Indian farmers with real-time insights, weather intelligence, and smart crop management",
     "aiPowered": "AI-Powered",
     "aiDescription": "Advanced machine learning for crop analysis and predictions",
     "liveWeather": "Live Weather",
@@ -231,9 +231,9 @@
     "banking": "Banking"
   },
   "footer": {
-    "brandTitle": "Smart Agriculture Hub",
+    "brandTitle": "KrishiHub20",
     "brandDescription": "Empowering 600M+ Indian farmers with AI-powered solutions for crop health, price prediction, and smart farming techniques.",
-    "iitBombayWinner": "IIT Bombay Winner",
+    "hackathonWinner": "Hackathon Winner",
     "aiAccuracy": "95% AI Accuracy",
     "quickLinks": "Quick Links",
     "cropHealthScanner": "Crop Health Scanner",
@@ -243,7 +243,7 @@
     "contact": "Contact",
     "panIndiaSupport": "Pan-India Support",
     "aiAssistance": "24/7 AI Assistance",
-    "copyright": "Smart Agriculture Hub. Built with ❤️ for Indian Farmers.",
+    "copyright": "KrishiHub20. Built with ❤️ for Indian Farmers.",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service"
   },

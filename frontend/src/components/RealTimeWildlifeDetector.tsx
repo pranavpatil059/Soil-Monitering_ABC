@@ -69,7 +69,7 @@ const RealTimeWildlifeDetector = () => {
   const scanLoraDevices = async () => {
     setIsScanning(true);
     try {
-      const API_URL = import.meta.env.VITE_API_URL || 'https://iit-bombay-agriculture-backend-b0bs5njbo.vercel.app';
+      const API_URL = import.meta.env.VITE_API_URL || 'https://project-kisan-backend.vercel.app';
       
       // Get user location for scanning
       const position = await new Promise((resolve, reject) => {

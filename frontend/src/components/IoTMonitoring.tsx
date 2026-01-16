@@ -1310,7 +1310,7 @@ const IoTMonitoring = () => {
           <CardContent className="p-6">
             <div className="text-center mb-4">
               <h3 className="text-2xl font-bold text-gray-800 mb-2">
-                Watch Our Smart Agriculture IoT System in Action
+                🎥 Watch Our Smart Agriculture IoT System in Action
               </h3>
               <p className="text-gray-600 mb-6">
                 See how our Raspberry Pi-based soil monitoring system works in real-time with live sensor data and crop recommendations.

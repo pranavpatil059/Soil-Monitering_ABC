@@ -17,7 +17,6 @@ import SellerManagement from "./pages/SellerManagement";
 import FarmerForm from "./pages/FarmerForm";
 import Enhanced3DWeather from "./components/Enhanced3DWeather";
 import Weather from "./pages/Weather";
-import FarmShieldPage from "./pages/FarmShieldPage";
 import FarmerDetails from "./pages/FarmerDetails";
 import Sarthi from "./pages/Sarthi";
 import FloatingChatbot from "./pages/Sarthi";
@@ -51,7 +50,6 @@ const App = () => (
             <Route path="/sellermanagement" element={<SellerManagement />} />
             <Route path="/wether" element={<Weather />} />
             <Route path="/weather" element={<Weather />} />
-            <Route path="/farmshield" element={<FarmShieldPage />} />
             <Route path="/farmerform" element={<FarmerForm />} />
             <Route path="/tokenform" element={<TokenForm />} />
             <Route path="/details/:phone" element={<FarmerDetails />} />

@@ -102,8 +102,8 @@ const InteractiveStats = () => {
   const achievements = [
     {
       icon: <Award className="h-6 w-6" />,
-      title: "IIT Bombay Winner",
-      description: "AWS X Impact Challenge 2025"
+      title: "Hackathon Winner",
+      description: "Smart Agriculture Challenge 2025"
     },
     {
       icon: <Clock className="h-6 w-6" />,

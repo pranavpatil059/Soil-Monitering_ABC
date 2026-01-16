@@ -46,7 +46,7 @@ export const FeedbackProvider: React.FC<{ children: ReactNode }> = ({ children }
       id: '1',
       rating: 5,
       category: 'features',
-      message: 'बहुत अच्छा ऐप है! FarmShield बहुत काम का है। Very good app! FarmShield is very useful.',
+      message: 'बहुत अच्छा ऐप है! Smart Agriculture बहुत काम का है। Very good app! Smart Agriculture is very useful.',
       name: 'राम कुमार',
       location: 'पुणे, महाराष्ट्र',
       cropType: 'गेहूं',

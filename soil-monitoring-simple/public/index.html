@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Soil Monitoring Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen p-4">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900 mb-2">
+                            🌱 Soil Monitoring Dashboard
+                        </h1>
+                        <p class="text-gray-600">Real-time soil condition monitoring system</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-gray-500">Last Updated</p>
+                        <p id="lastUpdate" class="text-lg font-semibold text-green-600">Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Data Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                <!-- Temperature -->
+                <div id="tempCard" class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Temperature</p>
+                            <p id="temperature" class="text-2xl font-bold text-blue-600">--°C</p>
+                        </div>
+                        <div class="text-4xl">🌡️</div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Optimal: 20-30°C</p>
+                </div>
+
+                <!-- Humidity -->
+                <div id="humidityCard" class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Humidity</p>
+                            <p id="humidity" class="text-2xl font-bold text-blue-600">--%</p>
+                        </div>
+                        <div class="text-4xl">💧</div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Optimal: 50-70%</p>
+                </div>
+
+                <!-- pH Level -->
+                <div id="phCard" class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">pH Level</p>
+                            <p id="ph" class="text-2xl font-bold text-green-600">--</p>
+                        </div>
+                        <div class="text-4xl">⚗️</div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Optimal: 6.0-7.5</p>
+                </div>
+
+                <!-- Moisture -->
+                <div id="moistureCard" class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Soil Moisture</p>
+                            <p id="moisture" class="text-2xl font-bold text-purple-600">--%</p>
+                        </div>
+                        <div class="text-4xl">🌊</div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Optimal: 40-70%</p>
+                </div>
+            </div>
+
+            <!-- Nutrient Levels -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <!-- Nitrogen -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Nitrogen (N)</p>
+                            <p id="nitrogen" class="text-2xl font-bold text-blue-600">-- ppm</p>
+                        </div>
+                        <div class="text-4xl">🍃</div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div id="nitrogenBar" class="bg-blue-600 h-2 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Good: 50-100 ppm</p>
+                </div>
+
+                <!-- Phosphorus -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Phosphorus (P)</p>
+                            <p id="phosphorus" class="text-2xl font-bold text-purple-600">-- ppm</p>
+                        </div>
+                        <div class="text-4xl">⚡</div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div id="phosphorusBar" class="bg-purple-600 h-2 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Good: 25-50 ppm</p>
+                </div>
+
+                <!-- Potassium -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Potassium (K)</p>
+                            <p id="potassium" class="text-2xl font-bold text-orange-600">-- ppm</p>
+                        </div>
+                        <div class="text-4xl">📈</div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div id="potassiumBar" class="bg-orange-600 h-2 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Good: 100-200 ppm</p>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Temperature Chart -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Temperature Trend (24h)</h3>
+                    <canvas id="tempChart" width="400" height="200"></canvas>
+                </div>
+
+                <!-- Moisture Chart -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Moisture Levels (24h)</h3>
+                    <canvas id="moistureChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+
+            <!-- Status -->
+            <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                <div id="status" class="text-lg font-semibold text-green-600 mb-2">🟢 System Online</div>
+                <p class="text-gray-600">Data updates automatically every 5 minutes</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Socket.IO
+        const socket = io();
+        
+        // Chart instances
+        let tempChart, moistureChart;
+        
+        // Initialize charts
+        function initCharts() {
+            const tempCtx = document.getElementById('tempChart').getContext('2d');
+            tempChart = new Chart(tempCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Temperature (°C)',
+                        data: [],
+                        borderColor: 'rgb(59, 130, 246)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 15,
+                            max: 40
+                        }
+                    }
+                }
+            });
+
+            const moistureCtx = document.getElementById('moistureChart').getContext('2d');
+            moistureChart = new Chart(moistureCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Moisture (%)',
+                        data: [],
+                        borderColor: 'rgb(147, 51, 234)',
+                        backgroundColor: 'rgba(147, 51, 234, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        // Update UI with soil data
+        function updateUI(data) {
+            document.getElementById('temperature').textContent = data.temperature + '°C';
+            document.getElementById('humidity').textContent = data.humidity + '%';
+            document.getElementById('ph').textContent = data.ph;
+            document.getElementById('moisture').textContent = data.moisture + '%';
+            document.getElementById('nitrogen').textContent = data.nitrogen + ' ppm';
+            document.getElementById('phosphorus').textContent = data.phosphorus + ' ppm';
+            document.getElementById('potassium').textContent = data.potassium + ' ppm';
+            
+            // Update progress bars
+            document.getElementById('nitrogenBar').style.width = Math.min(data.nitrogen, 100) + '%';
+            document.getElementById('phosphorusBar').style.width = Math.min(data.phosphorus * 2, 100) + '%';
+            document.getElementById('potassiumBar').style.width = Math.min(data.potassium / 2, 100) + '%';
+            
+            // Update timestamp
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString();
+            
+            // Update card colors based on optimal ranges
+            updateCardColors(data);
+        }
+
+        // Update card colors based on values
+        function updateCardColors(data) {
+            const tempCard = document.getElementById('tempCard');
+            const humidityCard = document.getElementById('humidityCard');
+            const phCard = document.getElementById('phCard');
+            const moistureCard = document.getElementById('moistureCard');
+            
+            // Temperature: optimal 20-30°C
+            if (data.temperature >= 20 && data.temperature <= 30) {
+                tempCard.className = 'bg-green-100 rounded-lg shadow-md p-6';
+            } else if (data.temperature < 15 || data.temperature > 35) {
+                tempCard.className = 'bg-red-100 rounded-lg shadow-md p-6';
+            } else {
+                tempCard.className = 'bg-yellow-100 rounded-lg shadow-md p-6';
+            }
+            
+            // Similar logic for other parameters...
+        }
+
+        // Update charts
+        function updateCharts(historyData) {
+            const labels = historyData.map(d => new Date(d.timestamp).toLocaleTimeString());
+            const tempData = historyData.map(d => d.temperature);
+            const moistureData = historyData.map(d => d.moisture);
+            
+            tempChart.data.labels = labels;
+            tempChart.data.datasets[0].data = tempData;
+            tempChart.update();
+            
+            moistureChart.data.labels = labels;
+            moistureChart.data.datasets[0].data = moistureData;
+            moistureChart.update();
+        }
+
+        // Fetch current data
+        async function fetchCurrentData() {
+            try {
+                const response = await fetch('/api/soil/current');
+                const data = await response.json();
+                updateUI(data);
+            } catch (error) {
+                console.error('Error fetching current data:', error);
+                document.getElementById('status').innerHTML = '🔴 Connection Error';
+            }
+        }
+
+        // Fetch history data
+        async function fetchHistoryData() {
+            try {
+                const response = await fetch('/api/soil/history?hours=24');
+                const data = await response.json();
+                updateCharts(data);
+            } catch (error) {
+                console.error('Error fetching history data:', error);
+            }
+        }
+
+        // Socket events
+        socket.on('soilUpdate', (data) => {
+            updateUI(data);
+            document.getElementById('status').innerHTML = '🟢 Live Update Received';
+        });
+
+        socket.on('connect', () => {
+            document.getElementById('status').innerHTML = '🟢 System Online';
+        });
+
+        socket.on('disconnect', () => {
+            document.getElementById('status').innerHTML = '🔴 Connection Lost';
+        });
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            fetchCurrentData();
+            fetchHistoryData();
+            
+            // Refresh data every 30 seconds
+            setInterval(() => {
+                fetchCurrentData();
+                fetchHistoryData();
+            }, 30000);
+        });
+    </script>
+</body>
+</html>

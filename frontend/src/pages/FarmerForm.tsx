@@ -32,7 +32,7 @@ const FarmerForm: React.FC = () => {
     e.preventDefault();
     try {
       const response = await axios.post(
-        "https://iiit-naya-raipur-hakathon.vercel.app/api/farmers",
+        "https://project-kisan-api.vercel.app/api/farmers",
         formData
       );
       alert(response.data.message);

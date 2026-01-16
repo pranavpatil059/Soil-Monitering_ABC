@@ -141,7 +141,7 @@ export default function AddListing({
   const saveListing = async (listing: Omit<LandListing, "id">) => {
     try {
       setIsSubmitting(true);
-      const response = await fetch("https://iiit-naya-raipur-hakathon.vercel.app/api/land/", {
+      const response = await fetch("https://project-kisan-api.vercel.app/api/land/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

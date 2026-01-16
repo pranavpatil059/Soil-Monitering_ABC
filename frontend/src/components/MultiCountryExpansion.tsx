@@ -204,7 +204,7 @@ const MultiCountryExpansion = () => {
             🌍 Global Wildlife Protection Network
           </h2>
           <p className="text-xl text-gray-600 max-w-4xl mx-auto mb-8">
-            Expanding FarmShield Pro across continents to create a worldwide wildlife conservation ecosystem
+            Expanding Smart Agriculture across continents to create a worldwide farming ecosystem
           </p>
         </div>
 

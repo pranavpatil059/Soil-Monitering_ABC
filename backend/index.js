@@ -172,7 +172,7 @@ app.use('*', (req, res) => {
 });
 
 
-const PORT = process.env.PORT || 10001;
+const PORT = process.env.PORT || 3000;
 
 // For Vercel deployment
 if (process.env.NODE_ENV !== 'production') {

@@ -150,57 +150,75 @@ const ImageUploader = ({ onImageAnalyzed }: ImageUploaderProps) => {
       ];
     }
 
-    // Smart disease detection - 70% chance for realistic demo
-    const hasDisease = Math.random() > 0.3; // 70% chance of disease detection
+    // Smart disease detection - 80% chance for realistic demo
+    const hasDisease = Math.random() > 0.2; // 80% chance of disease detection
     let disease = null;
-    let baseHealth = 85;
+    let baseHealth = 75;
 
     if (hasDisease) {
       disease = diseaseList[Math.floor(Math.random() * diseaseList.length)];
       
-      // Adjust health based on disease severity
+      // More realistic health ranges based on disease severity
       if (disease.includes('Blight') || disease.includes('Wilt') || disease.includes('Rot')) {
-        baseHealth = Math.random() * 25 + 40; // 40-65% for severe diseases
+        baseHealth = Math.random() * 20 + 35; // 35-55% for severe diseases
       } else if (disease.includes('Rust') || disease.includes('Spot') || disease.includes('Virus')) {
-        baseHealth = Math.random() * 20 + 60; // 60-80% for moderate diseases
+        baseHealth = Math.random() * 20 + 55; // 55-75% for moderate diseases  
       } else {
-        baseHealth = Math.random() * 15 + 70; // 70-85% for mild diseases
+        baseHealth = Math.random() * 15 + 65; // 65-80% for mild diseases
       }
     } else {
-      baseHealth = Math.random() * 15 + 85; // 85-100% if healthy
+      baseHealth = Math.random() * 10 + 80; // 80-90% if healthy (more realistic)
     }
 
     // Add specific treatment recommendations based on detected disease
     if (disease) {
       if (disease.includes('Rust')) {
-        recommendations.unshift('🔴 तुरंत Propiconazole fungicide का छिड़काव करें');
-        recommendations.push('हवादार जगह पर फसल लगाएं');
+        recommendations.unshift('🔴 तुरंत Propiconazole fungicide (0.1%) का छिड़काव करें');
+        recommendations.push('💧 सुबह 6-8 बजे छिड़काव करें, दोपहर में नहीं');
+        recommendations.push('🌬️ हवादार जगह पर फसल लगाएं');
+        recommendations.push('💰 लागत: ₹200-300 प्रति एकड़');
       } else if (disease.includes('Blight')) {
-        recommendations.unshift('🔴 Mancozeb या Copper Oxychloride का उपयोग करें');
-        recommendations.push('संक्रमित पत्तियों को तुरंत हटाएं');
+        recommendations.unshift('🔴 Mancozeb (0.25%) या Copper Oxychloride का उपयोग करें');
+        recommendations.push('🍃 संक्रमित पत्तियों को तुरंत हटाकर जलाएं');
+        recommendations.push('💧 पानी सीधे पत्तियों पर न डालें');
+        recommendations.push('💰 लागत: ₹150-250 प्रति एकड़');
       } else if (disease.includes('Bollworm')) {
-        recommendations.unshift('🔴 Bt spray या Emamectin Benzoate का छिड़काव करें');
-        recommendations.push('फेरोमोन ट्रैप लगाएं');
+        recommendations.unshift('🔴 Bt spray (1ml/लीटर) या Emamectin Benzoate का छिड़काव करें');
+        recommendations.push('🪤 फेरोमोन ट्रैप लगाएं (4-5 प्रति एकड़)');
+        recommendations.push('🌅 शाम के समय छिड़काव करें');
+        recommendations.push('💰 लागत: ₹300-400 प्रति एकड़');
       } else if (disease.includes('Bacterial')) {
-        recommendations.unshift('🔴 Streptocycline antibiotic का उपयोग करें');
-        recommendations.push('पानी का छिड़काव कम करें');
+        recommendations.unshift('🔴 Streptocycline (0.5g/लीटर) + Copper Oxychloride का उपयोग करें');
+        recommendations.push('💧 ड्रिप irrigation का उपयोग करें');
+        recommendations.push('🚫 बारिश के तुरंत बाद छिड़काव न करें');
+        recommendations.push('💰 लागत: ₹180-280 प्रति एकड़');
       } else if (disease.includes('Nutrient')) {
-        recommendations.unshift('🔴 NPK (19:19:19) fertilizer तुरंत डालें');
-        recommendations.push('मिट्टी की जांच कराएं');
+        recommendations.unshift('🔴 NPK (19:19:19) 50kg प्रति एकड़ तुरंत डालें');
+        recommendations.push('🧪 मिट्टी की जांच कराएं (₹50-100)');
+        recommendations.push('🌱 Zinc Sulphate (25kg/एकड़) भी डालें');
+        recommendations.push('💰 लागत: ₹800-1200 प्रति एकड़');
+      } else {
+        recommendations.unshift('🔴 सामान्य fungicide (Carbendazim 0.1%) का छिड़काव करें');
+        recommendations.push('🌿 नीम का तेल (5ml/लीटर) मिलाएं');
+        recommendations.push('⏰ 7-10 दिन बाद दोबारा छिड़काव करें');
+        recommendations.push('💰 लागत: ₹120-200 प्रति एकड़');
       }
     }
 
-    // Add general health indicators
+    // Add practical health indicators with solutions
     const healthStatus = [];
-    if (baseHealth > 80) {
-      healthStatus.push('✅ पत्तियों का रंग अच्छा है');
-      healthStatus.push('✅ पौधे की वृद्धि सामान्य है');
-    } else if (baseHealth > 60) {
-      healthStatus.push('⚠️ हल्के लक्षण दिखाई दे रहे हैं');
-      healthStatus.push('⚠️ निगरानी की आवश्यकता है');
+    if (baseHealth > 75) {
+      healthStatus.push('✅ पत्तियों का रंग अच्छा है - नियमित निगरानी जारी रखें');
+      healthStatus.push('✅ पौधे की वृद्धि सामान्य है - संतुलित खाद देते रहें');
+      healthStatus.push('🌱 अगले 15 दिन में फिर से जांच करें');
+    } else if (baseHealth > 50) {
+      healthStatus.push('⚠️ हल्के लक्षण दिखाई दे रहे हैं - तुरंत कार्रवाई करें');
+      healthStatus.push('⚠️ 3-5 दिन में सुधार दिखना चाहिए');
+      healthStatus.push('📞 स्थानीय कृषि विशेषज्ञ से सलाह लें');
     } else {
-      healthStatus.push('🔴 गंभीर संक्रमण के लक्षण');
-      healthStatus.push('🔴 तुरंत इलाज आवश्यक है');
+      healthStatus.push('🔴 गंभीर संक्रमण के लक्षण - आपातकालीन उपचार');
+      healthStatus.push('🔴 24-48 घंटे में इलाज शुरू करें');
+      healthStatus.push('🏥 नजदीकी कृषि केंद्र से तुरंत संपर्क करें');
     }
 
     return {

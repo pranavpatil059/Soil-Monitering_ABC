@@ -80,7 +80,7 @@ export const FeedbackSystem: React.FC = () => {
 
       // Try to send to backend as well
       try {
-        const API_URL = import.meta.env.VITE_API_URL || 'https://iit-bombay-agriculture-backend-b0bs5njbo.vercel.app';
+        const API_URL = import.meta.env.VITE_API_URL || 'https://project-kisan-backend.vercel.app';
         
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 5000);
@@ -217,10 +217,15 @@ export const FeedbackSystem: React.FC = () => {
         <FarmerButton
           onClick={() => setIsOpen(true)}
           variant="primary"
-          className="rounded-full shadow-lg animate-pulse"
+          className="rounded-full shadow-lg relative animate-bounce bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 feedback-blink"
         >
           <MessageCircle className="h-5 w-5" />
           {!isBasicPhone && 'Feedback'}
+          
+          {/* Strong blinking notification dot */}
+          <div className="absolute -top-2 -right-2 w-4 h-4 bg-red-500 rounded-full animate-ping"></div>
+          <div className="absolute -top-2 -right-2 w-4 h-4 bg-red-400 rounded-full animate-pulse"></div>
+          <div className="absolute -top-1 -right-1 w-2 h-2 bg-white rounded-full"></div>
         </FarmerButton>
       </div>
     );
